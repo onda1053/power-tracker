@@ -19,11 +19,33 @@
   --accent:var(--ink); --accent2:var(--ink-faint);
 }
 /* seasonal theme for the member form (switch THEME in the script) */
-body.fall{
+body.fall,body.xmas{
   --ink:#2F2A26; --ink-soft:#6A5F55; --ink-faint:#A2968A;
   --bg:#F7F1E8; --paper:#FBF7F1; --card:#FFFCF7; --soft:#EFE5D8; --soft2:#E5D6C3;
   --accent:#7A1F2E; --accent2:#E8761C;
 }
+body.xmas{--ink:#24303B; --ink-soft:#4F5D6A; --ink-faint:#8696A4; --bg:#E3F1FB; --paper:#EEF7FD; --card:#FFFFFF; --soft:#D3E7F5; --soft2:#BFDBEF; --accent2:#2F6B45}
+.opt-chip{display:inline-block;background:var(--soft);color:var(--ink-soft);border-radius:8px;padding:2px 8px;font-size:12px;font-weight:800}
+/* falling snow (member form, xmas) */
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+#snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;opacity:.9;animation:snow linear infinite}
+@keyframes snow{0%{transform:translate(0,-10px)}50%{transform:translate(14px,50vh)}100%{transform:translate(-6px,105vh)}}
+body.xmas main{z-index:1}
+/* eagle hits Santa */
+.xlane.lane.birds{height:64px}
+.lane.xlane .heart{right:30px;left:auto;top:4px;width:32px;height:32px;z-index:2}
+.lane.xlane .heart svg{width:32px;height:32px}
+.xlane.kiss .rooster svg{animation:lunge .45s .6s both}
+.xlane.kiss .turkey svg{animation:ko .6s .75s both}
+@keyframes lunge{0%{transform:none}50%{transform:translateX(8px)}100%{transform:translateX(2px)}}
+@keyframes ko{0%{transform:none}40%{transform:translateX(5px) rotate(14deg)}100%{transform:translateX(3px) rotate(9deg)}}
+.dizzy{position:absolute;right:8px;top:44px;width:34px;height:16px;opacity:0;transition:opacity .2s 1.1s}
+.kiss .dizzy{opacity:1}
+.dizzy i{position:absolute;left:13px;top:4px;width:9px;height:9px;background:#E8A317;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:orbit 1.2s linear infinite}
+.dizzy i:nth-child(2){animation-delay:-.4s}
+.dizzy i:nth-child(3){animation-delay:-.8s}
+@keyframes orbit{0%{transform:translateX(-13px) scale(.7)}25%{transform:translateX(0) translateY(3px) scale(1.1)}50%{transform:translateX(13px) scale(.7)}75%{transform:translateX(0) translateY(-3px) scale(.45)}100%{transform:translateX(-13px) scale(.7)}}
+@media (prefers-reduced-motion:reduce){#snow{display:none}}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{min-height:100%}
 body{font-family:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
@@ -79,7 +101,7 @@ button{cursor:pointer;border:0;background:none}
 
 /* ---------- form screens ---------- */
 main{position:relative;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:150px 22px 64px}
-body.fall main{padding-bottom:96px}
+body.fall main,body.xmas main{padding-bottom:96px}
 .step{width:100%;max-width:560px}
 .step.in{animation:in .42s var(--ease)}
 .step.inb{animation:inb .42s var(--ease)}
@@ -139,6 +161,7 @@ textarea.inp{font-size:18px;font-weight:600;resize:none;min-height:120px;line-he
 .types{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .types .sug{font-size:14px}
 .tlabel{margin-top:16px;font-size:14px;font-weight:800;color:var(--ink-soft)}
+.kprev{margin-top:10px;font-size:15px;font-weight:800;color:var(--ink-soft);min-height:20px}
 .sqcard{margin-top:12px;background:var(--card);border-radius:14px;padding:12px 14px}
 .sqhead{font-size:14px;font-weight:800;color:var(--ink-soft);margin-bottom:8px}
 .sqgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -271,9 +294,9 @@ import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from
 const fbApp = initializeApp(firebaseConfig);
 const db = getFirestore(fbApp);
 const auth = getAuth(fbApp);
-const DRAFT_KEY = "onda_power_draft_v2";
-// Seasonal look of the member form: "fall" = rooster, turkey, pumpkins. "" = plain raccoon version.
-const THEME = "fall";
+const DRAFT_KEY = "onda_power_draft_v3";
+// Seasonal look of the member form: "xmas" = eagle knocks out Santa, trees, snow. "fall" = rooster, turkey, pumpkins. "" = plain raccoon version.
+const THEME = "xmas";
 
 const SEED = ["Roo Hefner", "Ex Nihilo", "Beefy Lea", "Beefy Leo", "Beefy MK", "Sjoerd91", "YS0reset", "Beefy MaXYandel", "Beefy VRAU", "MedusAnge1410", "Tazzzsonofleanihi", "MEL", "Jefferson", "MąVi", "Falkeen", "Red Eyess", "Beefy pompey Roo", "Leo Toystory", "Badjak", "I m The Joker", "DB007", "GondorPPP", "DΛDDY", "D3fect", "Naughty Nausti", "Yaminn", "Messidios", "Ythô", "SMoorf", "Deetrader", "BuckeyesfanAinz", "ARCHIE", "D Quintal", "이불꽃사나이SK", "Mario A García", "Kingdoon", "MadMaxVer", "HENRIQUE", "NoDIDDY", "Jimbo dude", "SUZENA", "Rob18650", "NattyNàt", "Mr Smooth Haj", "reproc", "Mol1976", "pipeer", "Abdurhman22", "beto", "Lowieke007", "Softpaws", "WarPapa", "MAJOR BrADMIRAL", "2P神", "BLACKB3TTY", "Samuel Maccari", "DOliveira RJ", "Gabiiyy", "나비손조nabi", "Madame Shana", "Bill", "Og Roo", "FURIOSa", "Wayfind3r", "PEPE817", "DrGonzoxxx", "CDTulu", "JPM85", "JOHN X", "Gabanna11", "Moismee", "Beefy Nihi", "Pioneer Juan", "AlphaSwe", "ChenteCop3", "준 JUN", "Jaශi", "Fram Harrison", "Not smiley", "AzoOz·M", "SUEVEN", "Beefynho Paulo", "G8Ghosttown", "내성격깔끔 EJ", "Lygrit", "Yumyuyum", "ElMuddy", "Jobip", "RICOCASE", "Capitancavernícola", "Cpt Happy Mann", "2 Wycked", "INNOCENT", "Lord Karnage", "Graceegrx", "Father Armann", "v1mes", "Yeroka", "Il Señor Wick"];
 
@@ -303,6 +326,8 @@ en:{
   done:"Got it, thanks 🙌", doneSub:"See you next month. Keep growing!",
   style:{title:"How you play", fights:"Fights", front:"Front line", support:"Support", wallet:"Wallet", wOpts:["F2P","Sometimes","Buyer"], private:"Rather not say", tips:"Tips?", tOpts:["Yes pls","Nah, I know my way","I'm Smoorf"], err:"Pick one in each"}, mythic:"Mythic gear",
   sqTitle:"Your squads", sqHint:"Type them like the game shows them. Find them under Lineup Preset → View Details.", where:"Power and gear are here", typePick:"Type…", mythicOpt:"Mythic gear (optional, rough count)", mythicHint:"Mythic = red gear with all 5 trinkets filled. A rough count is fine.", mythicShort:"mythic", sq4tick:"I have a 4th squad", sqErr:"Fill in power and type for all 3 squads",
+  killsQ:"What's your kills number?", killsHint:"On your game profile, next to your picture. Type it like the game shows it: 850K, 1.2M or the full number.", killsLbl:"Kills", killsErr:"Type your kills, like 850K or 1.2M",
+  optional:"Optional", skip:"Skip",
   fallDone:"Keep growing, don't be a farmer like Yero.", fallDoneSub:"And please share that buff with Archie"
 },
 es:{
@@ -329,6 +354,8 @@ es:{
   done:"¡Listo, gracias! 🙌", doneSub:"Nos vemos el próximo mes. ¡Sigue creciendo!",
   style:{title:"Cómo juegas", fights:"Peleas", front:"Primera línea", support:"Apoyo", wallet:"Cartera", wOpts:["F2P","A veces","Compro"], private:"Prefiero no decir", tips:"¿Tips?", tOpts:["Sí, porfa","Nel, ya sé cómo","Soy Smoorf"], err:"Elige una en cada una"}, mythic:"Equipo mítico",
   sqTitle:"Tus escuadrones", sqHint:"Escríbelos como salen en el juego. Los ves en Lineup Preset → View Details.", where:"Aquí ves poder y equipo", typePick:"Tipo…", mythicOpt:"Equipo mítico (opcional, aprox.)", mythicHint:"Mítico = equipo rojo con los 5 adornos llenos. Un aproximado está bien.", mythicShort:"míticos", sq4tick:"Tengo 4.º escuadrón", sqErr:"Pon poder y tipo de los 3 escuadrones",
+  killsQ:"¿Cuántas bajas tienes?", killsHint:"En tu perfil del juego, junto a tu foto. Escríbelo como sale: 850K, 1.2M o el número completo.", killsLbl:"Bajas", killsErr:"Escribe tus bajas, como 850K o 1.2M",
+  optional:"Opcional", skip:"Omitir",
   fallDone:"Sigue creciendo, no seas granjero como Yero.", fallDoneSub:"Y porfa comparte ese buff con Archie"
 },
 pt:{
@@ -355,6 +382,8 @@ pt:{
   done:"Recebido, valeu! 🙌", doneSub:"Até o mês que vem. Continua crescendo!",
   style:{title:"Como tu joga", fights:"Lutas", front:"Linha de frente", support:"Suporte", wallet:"Carteira", wOpts:["F2P","Às vezes","Compro"], private:"Prefiro não dizer", tips:"Dicas?", tOpts:["Sim, por favor","Não, já sei o caminho","Sou o Smoorf"], err:"Escolhe uma em cada"}, mythic:"Equipamento mítico",
   sqTitle:"Teus esquadrões", sqHint:"Escreve igual aparece no jogo. Tá em Lineup Preset → View Details.", where:"Poder e equipamento ficam aqui", typePick:"Tipo…", mythicOpt:"Equipamento mítico (opcional, aprox.)", mythicHint:"Mítico = equipamento vermelho com os 5 enfeites cheios. Aproximado tá ok.", mythicShort:"míticos", sq4tick:"Tenho um 4º esquadrão", sqErr:"Preenche poder e tipo dos 3 esquadrões",
+  killsQ:"Quantos abates tu tem?", killsHint:"No teu perfil do jogo, ao lado da tua foto. Escreve igual aparece: 850K, 1.2M ou o número inteiro.", killsLbl:"Abates", killsErr:"Escreve teus abates, tipo 850K ou 1.2M",
+  optional:"Opcional", skip:"Pular",
   fallDone:"Continua crescendo, não seja fazendeiro igual o Yero.", fallDoneSub:"E por favor divide esse buff com o Archie"
 },
 ko:{
@@ -381,6 +410,8 @@ ko:{
   done:"접수 완료, 고마워 🙌", doneSub:"다음 달에 봐. 계속 성장하자!",
   style:{title:"플레이 스타일", fights:"전투", front:"최전방", support:"지원", wallet:"지갑", wOpts:["무과금","가끔 과금","과금러"], private:"말하기 싫어", tips:"팁 받을래?", tOpts:["응, 부탁해","아니, 내가 알아서 할게","난 Smoorf야"], err:"각 항목에서 하나씩 골라 줘"}, mythic:"신화 장비",
   sqTitle:"내 부대", sqHint:"게임에 나온 그대로 입력해 줘. Lineup Preset → View Details에서 볼 수 있어.", where:"전투력과 장비는 여기서 확인", typePick:"유형…", mythicOpt:"신화 장비 (선택, 대략)", mythicHint:"신화 = 장식 5개가 다 찬 빨간 장비. 대략이면 돼.", mythicShort:"신화", sq4tick:"4부대 있어", sqErr:"3개 부대 모두 전투력과 유형을 입력해 줘",
+  killsQ:"킬 수가 몇이야?", killsHint:"게임 프로필 사진 옆에 있어. 게임에 나온 그대로 입력해 줘: 850K, 1.2M 또는 전체 숫자.", killsLbl:"킬", killsErr:"킬 수를 850K나 1.2M처럼 입력해 줘",
+  optional:"선택", skip:"건너뛰기",
   fallDone:"계속 성장해, Yero처럼 농부 되지 말고.", fallDoneSub:"그리고 그 버프는 Archie랑 꼭 나눠 줘"
 }
 };
@@ -408,6 +439,19 @@ const fmtM = n => (n == null || isNaN(n)) ? "–" : (Math.abs(n) >= 1e9 ? (n/1e9
 const fmtD = n => (n > 0 ? "+" : n < 0 ? "−" : "") + fmtM(Math.abs(n));
 const fmtP = p => (p > 0 ? "+" : p < 0 ? "−" : "") + Math.abs(p*100).toFixed(1) + "%";
 const parseFull = raw => { const d = String(raw ?? "").replace(/[^0-9]/g, ""); return d ? Number(d) : null; };
+// kills: "850K", "1.2M", "1,2M", "1,234,567" → whole number
+function parseKills(raw){
+  let s = String(raw ?? "").trim().replace(/\s+/g, "").toUpperCase();
+  if (!s) return null;
+  const m = s.match(/^([0-9][0-9.,]*)([KMB])?$/);
+  if (!m) return NaN;
+  if (!m[2]) { const n = Number(m[1].replace(/[.,]/g, "")); return isFinite(n) ? n : NaN; }
+  let num = m[1];
+  if (/^\d{1,3}([.,]\d{3})+$/.test(num) && !/^\d+[.,]\d{1,2}$/.test(num)) num = num.replace(/[.,]/g, "");
+  else num = num.replace(",", ".");
+  const v = Number(num) * {K:1e3, M:1e6, B:1e9}[m[2]];
+  return isFinite(v) ? Math.round(v) : NaN;
+}
 function parseSquad(raw){
   let s = String(raw ?? "").trim().replace(/\s+/g, "").replace(/[mM]$/, "");
   if (!s) return null;
@@ -485,6 +529,62 @@ const PUMPKIN = (s) => `<svg width="${9*s}" height="${9*s}" viewBox="0 0 9 9" sh
 ],{g:"#4B6B2E",l:"#6E8F3A",q:"#E8761C",Q:"#C45A12"})}</svg>`;
 const PUMPKINS_HTML = `<div class="pumpkins" aria-hidden="true">${[4,6,3,7,5,8,4,6,3,5].map((s,i) => PUMPKIN(s).replace("<svg", `<svg style="z-index:${[3,5,2,6,4,7,3,5,2,4][i]};position:relative"`)).join("")}</div>`;
 
+/* ============================ CHRISTMAS ============================ */
+const E_PAL = {d:"#4A2E1A",b:"#7A4A26",w:"#F4F4F4",k:"#2B2B2B",y:"#E8A317"};
+const E_BODY = padRows([
+  "................",
+  "................",
+  "..........ww....",
+  ".........wwkw...",
+  "........bwwwyy..",
+  "..bbbbbbbbww..y.",
+  "dbbbbbbbbbb.....",
+  ".dd..bbbbbb.....",
+  "......yy.yy....."
+], 16);
+const E_UP = padRows([".dd.............", "..ddd...........", "...dddd.........", "....dddd........", ".....ddd........"], 16);
+const E_DOWN = padRows([".....dddd.......", "....ddddd.......", "...dddd.........", "..ddd...........", "..d............."], 16);
+const EAGLE_SVG = `<svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">${pix(E_BODY,E_PAL,2)}<g class="fA">${pix(E_UP,E_PAL,2)}</g><g class="fB">${pix(E_DOWN,E_PAL,6)}</g></svg>`;
+const SANTA_SVG = `<svg viewBox="0 0 16 14" shape-rendering="crispEdges" aria-hidden="true">${pix(padRows([
+  "........ww......",
+  ".......rrw......",
+  "......rrrr......",
+  ".....rrrrrr.....",
+  "....wwwwwwww....",
+  ".....ssssss.....",
+  ".....skssks.....",
+  "....wwssssww....",
+  "...wwwwwwwwww...",
+  "...wwwwwwwwww...",
+  "....wwwwwwww....",
+  "...rrrrrrrrrr...",
+  "..rrrrkkykrrrr..",
+  "..rrrrrrrrrrrr.."
+], 16),{w:"#FFFFFF",r:"#C62828",s:"#F2C7A5",k:"#2B2B2B",y:"#E8A317"})}</svg>`;
+const BANG_SVG = `<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${pix([
+  ".....y......","..y..yy..y..","...yyooyyy..","..yyoorroy..","yyoorrrrooyy",".yorrwwrroy.",
+  ".yorrwwrroy.","yyoorrrrooyy","..yoorrooy..","..yyyooyy...","..y..yy..y..","......y....."
+],{y:"#F5C518",o:"#E8761C",r:"#D7263D",w:"#FFF6D6"})}</svg>`;
+const TREE = (s) => `<svg width="${9*s}" height="${9*s}" viewBox="0 0 9 9" shape-rendering="crispEdges" aria-hidden="true">${pix([
+  "....y....","...ggg...","..ggrgg..","...ggg...","..gggGg..",".gGgggyg.","..ggggg..","gggGgrggg","....t...."
+],{y:"#E8A317",g:"#2F6B45",G:"#24553A",r:"#B3261E",t:"#6B3E26"})}</svg>`;
+const XMAS_FOOTER = `<div class="pumpkins" aria-hidden="true">${[5,7,4,8,6,9,5,7,4,6]
+  .map((n,i) => TREE(n).replace("<svg", `<svg style="z-index:${[3,5,2,6,4,7,3,5,2,4][i]};position:relative"`)).join("")}</div>`;
+function letItSnow(){
+  if (document.getElementById("snow")) return;
+  const box = document.createElement("div"); box.id = "snow"; box.setAttribute("aria-hidden", "true");
+  for (let i = 0; i < 28; i++) {
+    const f = document.createElement("i"), sz = 3 + Math.random() * 4;
+    f.style.cssText = `left:${Math.random()*100}%;width:${sz}px;height:${sz}px;animation-duration:${9 + Math.random()*9}s;animation-delay:${-Math.random()*18}s;opacity:${.6 + Math.random()*.4}`;
+    box.appendChild(f);
+  }
+  document.body.prepend(box);
+}
+const FESTIVE = THEME === "fall" || THEME === "xmas";
+const RUNNER_SVG = THEME === "xmas" ? EAGLE_SVG : ROOSTER_SVG;
+const TARGET_SVG = THEME === "xmas" ? SANTA_SVG : TURKEY_SVG;
+const FOOTER_HTML = THEME === "xmas" ? XMAS_FOOTER : THEME === "fall" ? PUMPKINS_HTML : "";
+
 const $app = document.getElementById("app");
 const $top = document.getElementById("top");
 
@@ -514,7 +614,8 @@ async function readShot(kind, file){
 const posInt = v => (typeof v === "number" && isFinite(v) && v >= 0) ? Math.round(v) : (typeof v === "string" ? parseFull(v) : null);
 
 /* ============================ MEMBER FORM ============================ */
-const STEPS = ["name","top","scroll","squads","style","goal","review"];
+const STEPS = ["name","top","scroll","kills","squads","style","goal","review"];
+const OPTIONAL = new Set(["scroll","goal"]);
 const WALLETS = ["f2p","sometimes","buyer"], TIPS = ["yes","nah","smoorf"];
 const FIELDS_TOP = ["thp","gear","exWeapon","heroSkill","drone"];
 const FIELDS_SCROLL = ["unit","tech","overlord"];
@@ -522,7 +623,7 @@ const TYPES = ["tank","air","missile","tank41","air41","missile41","mix"];
 
 const blankA = () => ({
   name:"", key:null,
-  v:{thp:null,gear:null,exWeapon:null,heroSkill:null,drone:null,unit:null,tech:null,overlord:null,total:null,building:null,tactics:null},
+  v:{kills:null,thp:null,gear:null,exWeapon:null,heroSkill:null,drone:null,unit:null,tech:null,overlord:null,total:null,building:null,tactics:null},
   heroParts:null, st:{top:"idle", scroll:"idle"},
   squads:[0,1,2].map(() => ({power:null, type:null, mythic:null, read:"idle", seen:null})),
   squad4:null, fight:null, wallet:null, tips:null, goal:""
@@ -547,8 +648,10 @@ let runTimer = null;
 function drawTop(p, finished, showBack){
   if (!$top.querySelector(".track")) {
     $top.className = "top";
-    const lane = THEME === "fall"
-      ? `<div class="lane birds"><div class="heart">${HEART_SVG}</div><div class="rooster runner">${ROOSTER_SVG}</div><div class="turkey">${TURKEY_SVG}</div></div>`
+    const lane = FESTIVE
+      ? (THEME === "xmas"
+        ? `<div class="lane birds xlane"><div class="rooster runner">${RUNNER_SVG}</div><div class="turkey">${TARGET_SVG}</div><div class="dizzy"><i></i><i></i><i></i></div><div class="heart">${BANG_SVG}</div></div>`
+        : `<div class="lane birds"><div class="heart">${HEART_SVG}</div><div class="rooster runner">${RUNNER_SVG}</div><div class="turkey">${TARGET_SVG}</div></div>`)
       : `<div class="lane"><div class="heart">${HEART_SVG}</div><div class="coon runner">${COON_SVG}</div><div class="sausage">${SAUS_SVG}</div></div>`;
     $top.innerHTML = `<div class="track">${STEPS.map(() => `<span class="seg"></span>`).join("")}</div>${lane}<div class="backrow"></div>`;
   }
@@ -595,8 +698,8 @@ function render(){
 
   if (S.i >= STEPS.length) {
     drawTop(1, true, false);
-    const fall = THEME === "fall";
-    $app.innerHTML = `<main><section class="step done in"><h1>${esc(fall ? T.fallDone : T.done)}</h1><p class="hint">${esc(fall ? T.fallDoneSub : T.doneSub)}</p></section>${fall ? PUMPKINS_HTML : ""}</main>`;
+    const fest = FESTIVE;
+    $app.innerHTML = `<main><section class="step done in"><h1>${esc(fest ? T.fallDone : T.done)}</h1><p class="hint">${esc(fest ? T.fallDoneSub : T.doneSub)}</p></section>${FOOTER_HTML}</main>`;
     return;
   }
   const id = STEPS[S.i];
@@ -612,7 +715,8 @@ function render(){
     if (st === "reading") { body += `<div class="reading"><span class="spin"></span>${esc(T.reading)}</div>`; showBtn = false; }
     else {
       body += uploadHTML("file", st !== "idle");
-      if (st === "idle") { extra = `<button class="link" id="man">${esc(T.manual)}</button>`; showBtn = false; }
+      if (id === "scroll") extra += `<button class="link" id="skip">${esc(T.skip)}</button>`;
+      if (st === "idle") { extra = `<button class="link" id="man">${esc(T.manual)}</button>` + extra; showBtn = false; }
       else {
         if (st === "fail") body += `<div class="note warn">${esc(T.readFail)}</div>`;
         body += valsHTML(keys);
@@ -621,6 +725,11 @@ function render(){
         if (ck === true) body += `<div class="note good">${esc(T.checkOk)}</div>`;
       }
     }
+  }
+  if (id === "kills") {
+    const k = a.v.kills;
+    body = `<div class="field"><input class="inp" id="kl" inputmode="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="1.2M" value="${esc(a.killsRaw || "")}"></div>
+      <div class="kprev" id="kp">${k != null ? "= " + fmtN(k) : ""}</div>`;
   }
   if (id === "squads") {
     body = exHTML([["ex/lineup.jpg", T.where]]) + a.squads.map((q,n) => `<div class="sqcard">
@@ -650,22 +759,23 @@ function render(){
   if (id === "review") {
     const rows = [
       [T.rv.name, a.name],
-      ...FIELDS_TOP.concat(FIELDS_SCROLL).map(k => [T.f[k], fmtN(a.v[k])]),
+      ...FIELDS_TOP.concat(FIELDS_SCROLL).map(k => [T.f[k], fmtN(a.v[k]) || "–"]),
+      [T.killsLbl, fmtN(a.v.kills)],
       ...a.squads.map((q,n) => [T.rv.squad.replace("{n}", n+1), `${fmtM(q.power)} · ${T.types[q.type] || "?"}${q.mythic != null ? ` · ${q.mythic} ${T.mythicShort}` : ""}`]),
       [T.rv.sq4, a.squad4 ? T.yesNo[0] : T.yesNo[1]],
       [T.style.fights, `${a.fight}/5 · ${a.fight <= 2 ? T.style.front : a.fight >= 4 ? T.style.support : T.style.front + " + " + T.style.support}`],
       [T.style.wallet, a.wallet === "private" ? T.style.private : T.style.wOpts[WALLETS.indexOf(a.wallet)]],
       [T.style.tips, T.style.tOpts[TIPS.indexOf(a.tips)]],
-      [T.rv.goal, a.goal]
+      [T.rv.goal, a.goal.trim() || "–"]
     ];
     body = `<div class="rev">${rows.map(([k,v]) => `<div class="rrow"><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join("")}</div>`;
     btn = S.sending ? T.sending : T.send;
   }
 
-  const hint = id === "squads" ? T.sqHint : T.hint[id];
+  const hint = id === "squads" ? T.sqHint : id === "kills" ? T.killsHint : T.hint[id];
   $app.innerHTML = `<main><section class="step ${anim}" id="stp">
-    <div class="num">${S.i+1} / ${STEPS.length}</div>
-    <h1>${esc(id === "style" ? T.style.title : id === "squads" ? T.sqTitle : T.q[id])}</h1>
+    <div class="num">${S.i+1} / ${STEPS.length}${OPTIONAL.has(id) ? ` · <span class="opt-chip">${esc(T.optional)}</span>` : ""}</div>
+    <h1>${esc(id === "style" ? T.style.title : id === "squads" ? T.sqTitle : id === "kills" ? T.killsQ : T.q[id])}</h1>
     ${hint ? `<p class="hint">${esc(hint)}</p>` : ""}
     ${body}
     <div class="err" id="er" role="alert"></div>
@@ -673,7 +783,7 @@ function render(){
       ${showBtn ? `<button class="btn" id="ok" ${S.sending ? "disabled" : ""}>${esc(btn)}</button>` : ""}
       ${extra}
     </div>
-  </section>${THEME === "fall" ? PUMPKINS_HTML : ""}</main>`;
+  </section>${FOOTER_HTML}</main>`;
   wire(id);
 }
 
@@ -730,10 +840,24 @@ function wire(id){
       saveDraft(); render();
     };
     if (man) man.onclick = () => { a.st[id] = "manual"; saveDraft(); render(); };
+    const sk = document.getElementById("skip");
+    if (sk) sk.onclick = () => { FIELDS_SCROLL.forEach(k => a.v[k] = null); a.st.scroll = "idle"; go(S.i + 1, 1); };
     $app.querySelectorAll("[data-f]").forEach(inp => {
       inp.addEventListener("input", () => { a.v[inp.dataset.f] = parseFull(inp.value); inp.classList.remove("bad"); if (inp.dataset.f === "thp") a.heroParts = null; saveDraft(); });
       inp.addEventListener("blur", () => { inp.value = fmtN(a.v[inp.dataset.f]); });
     });
+  }
+
+  if (id === "kills") {
+    const kl = document.getElementById("kl"), kp = document.getElementById("kp");
+    kl.addEventListener("input", () => {
+      a.killsRaw = kl.value; const v = parseKills(kl.value);
+      a.v.kills = (v == null || isNaN(v) || v <= 0) ? null : v;
+      kp.textContent = a.v.kills != null ? "= " + fmtN(a.v.kills) : "";
+      document.getElementById("er").textContent = ""; saveDraft();
+    });
+    kl.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); next(); } });
+    if (!kl.value) setTimeout(() => { try { kl.focus({preventScroll:true}); } catch(_){} }, 80);
   }
 
   if (id === "squads") {
@@ -777,12 +901,14 @@ function next(){
   if (id === "top" || id === "scroll") {
     const keys = id === "top" ? FIELDS_TOP : FIELDS_SCROLL;
     const missing = keys.filter(k => a.v[k] == null);
+    if (id === "scroll" && missing.length === keys.length) { go(S.i + 1, 1); return; }
     if (missing.length) { missing.forEach(k => document.getElementById("f_" + k)?.classList.add("bad")); return fail(T.e.nums); }
     if (id === "top") {
       const bad = (a.v.thp < 1e7 || a.v.thp > 3e9) ? ["thp"] : ["gear","exWeapon","heroSkill"].filter(k => a.v[k] >= a.v.thp);
       if (bad.length) { bad.forEach(k => document.getElementById("f_" + k)?.classList.add("bad")); return fail(T.e.bad); }
     }
   }
+  if (id === "kills" && (a.v.kills == null || a.v.kills >= 1e12)) return fail(T.killsErr);
   if (id === "squads") {
     let bad = false;
     a.squads.forEach((q,n) => {
@@ -792,7 +918,6 @@ function next(){
     if (bad) return fail(T.sqErr);
   }
   if (id === "style" && (!a.fight || !a.wallet || !a.tips)) return fail(T.style.err);
-  if (id === "goal" && !a.goal.trim()) return fail(T.e.req);
   if (id === "review") return send();
   go(S.i + 1, 1);
 }
@@ -805,7 +930,7 @@ async function send(){
     player: a.name.trim().slice(0, 40), playerKey: a.key || null,
     month: monthOf(new Date()), submittedAt: serverTimestamp(),
     thp: a.v.thp, gear: a.v.gear, exWeapon: a.v.exWeapon, heroSkill: a.v.heroSkill, drone: a.v.drone,
-    unit: a.v.unit, tech: a.v.tech, overlord: a.v.overlord, total: a.v.total ?? null,
+    unit: a.v.unit, tech: a.v.tech, overlord: a.v.overlord, total: a.v.total ?? null, kills: a.v.kills,
     squads: a.squads.map(q => ({power: q.power, type: q.type, mythic: q.mythic ?? null})),
     squad4: !!a.squad4, fight: a.fight, wallet: a.wallet, tips: a.tips, goal: a.goal.trim().slice(0, 600),
     check: ck === true ? "ok" : ck === false ? "off" : "unknown"
@@ -821,7 +946,8 @@ async function send(){
 async function startForm(){
   setLang(detectLang(), false);
   if (THEME) document.body.classList.add(THEME);
-  if (THEME === "fall") document.querySelector('meta[name="theme-color"]')?.setAttribute("content", "#F7F1E8");
+  if (THEME === "xmas") letItSnow();
+  if (FESTIVE) document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME === "xmas" ? "#E3F1FB" : "#F7F1E8");
   loadDraft(); render();
   try {
     const snap = await getDocs(collection(db, "roster"));
@@ -831,7 +957,7 @@ async function startForm(){
 }
 
 /* ============================ R4 BOARD ============================ */
-const FIELD_ROWS = [["thp","Hero Power (THP)"],["gear","Gear"],["exWeapon","Exclusive Weapon"],["heroSkill","Hero Skill"],["drone","Drone"],["unit","Unit"],["tech","Tech"],["overlord","Overlord"],["total","Total power"]];
+const FIELD_ROWS = [["thp","Hero Power (THP)"],["gear","Gear"],["exWeapon","Exclusive Weapon"],["heroSkill","Hero Skill"],["drone","Drone"],["unit","Unit"],["tech","Tech"],["overlord","Overlord"],["total","Total power"],["kills","Kills"]];
 const B = { user:null, roster:[], entries:[], notes:[], month:monthOf(new Date()), view:"list", tab:"thp", band:"all", member:null, menu:false, editing:null, ready:{r:false,e:false,n:false} };
 
 const keyOf = e => e.playerKey || ("u:" + norm(e.player));
@@ -927,7 +1053,7 @@ function renderBoard(){
         const v = val(r);
         let cell;
         if (B.tab === "steady") cell = v ? `<span class="vl">${v} mo</span>` : `<span class="vl flat">–</span>`;
-        else cell = v == null ? `<span class="vl flat">first entry</span>` : `<span class="vl ${v > 0 ? "up" : v < 0 ? "down" : ""}">${fmtP(v)}</span>`;
+        else cell = v == null ? `<span class="vl flat">${r.prev ? "–" : "first entry"}</span>` : `<span class="vl ${v > 0 ? "up" : v < 0 ? "down" : ""}">${fmtP(v)}</span>`;
         return `<button class="row" data-m="${esc(r.key)}"><span class="rk">${i+1}</span><span class="nm">${esc(r.name)}${r.unmatched ? `<span class="tag">new</span>` : ""}${r.dups > 1 ? `<span class="tag">${r.dups}×</span>` : ""}</span>${cell}</button>`;
       }).join("") : `<div class="empty">No entries yet for this month.</div>`}</div>`;
     }
@@ -1067,11 +1193,11 @@ async function linkEntries(playerName, key){
 
 function exportCSV(){
   const used = usedIds(model());
-  const head = ["month","player","used_on_dashboard","submitted","thp","gear","exclusive_weapon","hero_skill","drone","unit","tech","overlord","total","squad1_power","squad1_type","squad1_mythic","squad2_power","squad2_type","squad2_mythic","squad3_power","squad3_type","squad3_mythic","squad4","fight_1front_5support","wallet","tips","goal","check"];
+  const head = ["month","player","used_on_dashboard","submitted","thp","gear","exclusive_weapon","hero_skill","drone","unit","tech","overlord","total","kills","squad1_power","squad1_type","squad1_mythic","squad2_power","squad2_type","squad2_mythic","squad3_power","squad3_type","squad3_mythic","squad4","fight_1front_5support","wallet","tips","goal","check"];
   const q = v => { const s = String(v ?? ""); return /[",\n]/.test(s) ? `"${s.replace(/"/g,'""')}"` : s; };
   const nameOf = e => (B.roster.find(r => r.id === e.playerKey) || {}).name || e.player;
   const lines = [...B.entries].sort((a,b) => a.month.localeCompare(b.month) || nameOf(a).localeCompare(nameOf(b))).map(e => [
-    e.month, nameOf(e), used.has(e.id) ? "yes" : "no", tsOf(e) ? new Date(tsOf(e)).toISOString() : "", e.thp, e.gear, e.exWeapon, e.heroSkill, e.drone, e.unit, e.tech, e.overlord, e.total,
+    e.month, nameOf(e), used.has(e.id) ? "yes" : "no", tsOf(e) ? new Date(tsOf(e)).toISOString() : "", e.thp, e.gear, e.exWeapon, e.heroSkill, e.drone, e.unit, e.tech, e.overlord, e.total, e.kills,
     ...[0,1,2].flatMap(i => [e.squads?.[i]?.power, e.squads?.[i]?.type, e.squads?.[i]?.mythic]), e.squad4 ? "yes" : "no", e.fight, e.wallet, e.tips, e.goal, e.check
   ].map(q).join(","));
   const blob = new Blob(["﻿" + [head.join(","), ...lines].join("\n")], {type:"text/csv;charset=utf-8"});
